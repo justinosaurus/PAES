@@ -1,58 +1,54 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CICS Student Admission System (PAES)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+PAES is a Laravel application for the College of Information and Computing Sciences (CICS) student admission process. The planned workflow includes student registration, admission and interview appointments, document submissions, exam and interview results, and admission updates. See [LOGIC.md](LOGIC.md) for the workflow description.
 
-## About Laravel
+> **Project status:** This repository is currently an application scaffold. The admission workflow is not implemented yet; the home page and included tests are still Laravel defaults.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Requirements
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3 or later, with the extensions required by Laravel
+- Composer 2
+- Node.js and npm
+- SQLite (the default database), or a separately configured supported database
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+On Windows with XAMPP, make sure the XAMPP PHP directory is on `PATH` before running Composer or Artisan. For a standard XAMPP installation, that directory is `C:\xampp\php`. Also make sure Composer's executable directory is on `PATH` (the Composer Windows installer commonly uses `C:\ProgramData\ComposerSetup\bin`). Open a new terminal after changing `PATH`, then verify that `php -v` reports PHP 8.3, `where.exe php` points to the XAMPP installation, and `composer -V` works. Composer must use that same PHP executable.
 
-## Learning Laravel
+## Local setup
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Run these commands from the project directory in PowerShell:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+if (-not (Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite | Out-Null }
+php artisan migrate
+npm install
+npm run build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+The example configuration uses SQLite and database-backed sessions, cache, and queues. To use MySQL or another supported database, update the corresponding `DB_*` settings in `.env` before migrating.
 
-## Contributing
+Start the Laravel development server:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```powershell
+php artisan serve
+```
 
-## Code of Conduct
+Open the URL printed by Artisan (typically `http://127.0.0.1:8000`). During front-end development, run the Vite server in a separate terminal instead of building assets:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+npm run dev
+```
 
-## Security Vulnerabilities
+## Tests
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Run the PHP test suite with:
 
-## License
+```powershell
+php artisan test
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Dependencies
+
+PHP dependencies and their exact versions are recorded in `composer.lock`; use `composer install` to install them reproducibly. The project requires PHP `^8.3`, so PHP 8.3 is supported and PHP 8.5 is not required.
